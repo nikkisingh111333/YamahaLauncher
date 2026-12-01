@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Successful</title>
+    
+    <style>
+        /* Core Variables for consistent theming */
+        :root {
+            --gray-200: #e5e7eb;
+            --gray-500: #6b7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+            --green-500: #10b981;
+            
+            /* Fluid Spacing and Sizing */
+            --spacing-base: clamp(1rem, 3vw, 2rem);
+            --icon-size: clamp(4rem, 15vw, 6rem);
+            --title-size: clamp(1.75rem, 5vw, 2.75rem);
+            --message-size: clamp(1rem, 2.5vw, 1.25rem);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-base);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden; 
+          overflow-y: hidden/* Prevent horizontal scroll on small devices */
+        }
+
+        /* Layout */
+        .container {
+            width: 100%;
+            max-width: 90%; /* Allow some margin on very small screens */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-text {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Components */
+        .success-icon {
+            color: var(--green-500);
+            margin-bottom: clamp(1rem, 4vh, 2rem);
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .success-icon svg {
+            width: var(--icon-size);
+            height: var(--icon-size);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .title {
+            font-size: var(--title-size);
+            font-weight: 800;
+            color: var(--gray-900);
+            margin: 0 0 clamp(0.5rem, 2vh, 1rem) 0;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .message {
+            color: var(--gray-700);
+            line-height: 1.6;
+            font-size: var(--message-size);
+            margin: 0 0 clamp(1.5rem, 5vh, 3rem) 0;
+            max-width: 80%; /* Keep text readable on wide screens */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Redirect Section */
+        .redirect-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: clamp(1.5rem, 4vh, 2.5rem);
+            border-top: 1px solid var(--gray-200);
+            width: 100%;
+            max-width: 24rem; /* Slightly wider max-width for balance */
+        }
+
+        .spinner {
+            width: clamp(2.5rem, 8vw, 3.5rem);
+            height: clamp(2.5rem, 8vw, 3.5rem);
+            border: 3px solid var(--gray-200);
+            border-top-color: var(--green-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.25rem;
+        }
+
+        .redirect-text {
+            color: var(--gray-500);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            font-weight: 500;
+            animation: pulse-text 2s infinite ease-in-out;
+        }
+
+        /* Responsive Adjustments using Media Queries for specific breakpoints if needed */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 32rem; /* Restore max-width on larger screens */
+            }
+            .message {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-height: 500px) and (orientation: landscape) {
+             /* Handle short landscape screens (like some older phones) */
+             .container {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+             }
+             .success-icon {
+                margin-bottom: 0;
+             }
+             .redirect-section {
+                 border-top: none;
+                 border-left: 1px solid var(--gray-200);
+                 padding-top: 0;
+                 padding-left: 1.5rem;
+                 margin-left: 1.5rem;
+                 width: auto;
+             }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <!-- Success Icon -->
+        <div class="success-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </div>
+
+        <!-- Success Title -->
+        <h1 class="title">Connection Successful</h1>
+
+        <!-- Status Message -->
+        <p class="message">
+            All server connections are stabilized and running.
+        </p>
+
+        <!-- Redirecting Animation Section -->
+        <div class="redirect-section">
+            <div class="spinner"></div>
+            <div class="redirect-text">Redirecting to your site...</div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // This script simulates a redirect after 4 seconds.
+            // In a real application, you would replace the console.log 
+            // with window.location.href = '/your-dashboard-url';
+            
+            setTimeout(() => {
+                console.log('Redirecting user to the main site...');
+                // window.location.href = '/'; 
+            }, 4000);
+        });
+    </script>
+
+</body>
+</html>
